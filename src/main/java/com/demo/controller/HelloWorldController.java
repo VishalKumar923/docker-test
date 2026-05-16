@@ -9,4 +9,16 @@ public class HelloWorldController {
 public String getMessage() {
 	return "hello world i am vishal";
 }
+@PostMapping("/employee")
+public EmployeeResponse createEmployee(
+        @RequestBody EmployeeRequest request) {
+
+    Employee employee = service.save(request);
+
+    kafkaProducer.send(
+        "employee-topic",
+        employee.getEmail());
+
+    return new EmployeeResponse(employee);
+}
 }
